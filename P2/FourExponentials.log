@@ -1,0 +1,72 @@
+Expressions: 999999
+Expressions: 1999999
+Expressions: 2999999
+Expressions: 3999999
+Expressions: 4999999
+Expressions: 5999999
+Expressions: 6999999
+Expressions: 7999999
+Expressions: 8999999
+Expressions: 9999999
+Expressions: 10999999
+Expressions: 11999999
+Expressions: 12999999
+Expressions: 13999999
+Expressions: 14999999
+Expressions: 15999999
+Expressions: 16999999
+Expressions: 17999999
+Expressions: 18999999
+Expressions: 19999999
+Expressions: 20999999
+Expressions: 21999999
+Expressions: 22999999
+Expressions: 23999999
+Expressions: 24999999
+Parsed. Importing Mathlib.
+Certificate 134174, new 23376
+uncaught exception: while replaying declaration 'OAI.NumberTheory.Transcendence.AGL.instGroup._proof_9':
+(kernel) application type mismatch
+  @Monoid.mk (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+    {
+      one :=
+        @One.one (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+          (@OAI.NumberTheory.Transcendence.AGL.instOne ι R inst✝² inst✝¹ inst✝) }
+argument has type
+  One (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+but function has type
+  [toSemigroup : Semigroup (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)] →
+    [toOne : One (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)] →
+      (∀ (a : @OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝),
+          Eq
+            (@HMul.hMul (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+              (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+              (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) instHMul 1 a)
+            a) →
+        (∀ (a : @OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝),
+            Eq
+              (@HMul.hMul (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+                (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+                (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) instHMul a 1)
+              a) →
+          [toNPow : NPow (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)] →
+            autoParam
+                (∀ (x : @OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝),
+                  Eq
+                    (@HPow.hPow (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) Nat
+                      (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) instHPow x 0)
+                    1)
+                Monoid.npow_zero._autoParam →
+              autoParam
+                  (∀ (n : Nat) (x : @OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝),
+                    Eq
+                      (@HPow.hPow (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) Nat
+                        (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) instHPow x (instHAdd.hAdd n 1))
+                      (@HMul.hMul (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+                        (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)
+                        (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) instHMul
+                        (@HPow.hPow (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) Nat
+                          (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝) instHPow x n)
+                        x))
+                  Monoid.npow_succ._autoParam →
+                Monoid (@OAI.NumberTheory.Transcendence.AGL ι R inst✝² inst✝¹ inst✝)

@@ -1,0 +1,9 @@
+**/.lake/
+**/mathlib/
+**/OAI/
+*.olean*
+*.ndjson
+*.zst
+*.tar.gz
+**/localhash.txt
+**/__pycache__/

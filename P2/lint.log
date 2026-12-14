@@ -1,0 +1,4 @@
+361461 6688
+False ["only Mathlib imports may follow the first import: 'import OAI.NumberTheory.Transcendence.Exponential.FourExponentials'"]
+510844 11965
+False ["only Mathlib imports may follow the first import: 'import OAI.NumberTheory.Transcendence.MixedTate.HoffmanBasis'"]

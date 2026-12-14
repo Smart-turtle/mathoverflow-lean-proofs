@@ -1,0 +1,4 @@
+FourExponentials.olean bytes 228924520 zstd level 9 76343200
+HoffmanBasis.olean bytes 224974440 zstd level 9 74978511
+Exponential.FourExponentials 4805 45764697 0 []
+MixedTate.HoffmanBasis 703 8083111 0 []

@@ -1,0 +1,7 @@
+LogSine510844.lean:240:10: warning: `OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+'LogSine510844.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_510844.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_510844.checkOriginal' depends on axioms: [propext, Classical.choice, Quot.sound]

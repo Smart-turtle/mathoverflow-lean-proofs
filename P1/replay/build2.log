@@ -1,0 +1,4 @@
+✔ [4/6] Built Main (7.1s)
+✔ [5/6] Built Main:c.o (219ms)
+✔ [6/6] Built verify:exe (1.4s)
+Build completed successfully (6 jobs).
