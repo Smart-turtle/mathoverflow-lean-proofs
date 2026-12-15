@@ -1,0 +1,28 @@
+# MO‑498924 研究进展
+
+[MathOverflow 原题](https://mathoverflow.net/questions/498924/diophantine-approximation-with-powers) · [LTS 登记命题](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-498924.lean) · [LTS 归约 PR #290617](https://github.com/lefttosolve2/open-math-agents/pull/290617)
+
+**截至 2026-12-15：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
+
+## 最新进展（2026-12-15）
+
+| 结果 | 验证与范围 |
+|---|---|
+| [素数指数归约](lean/PrimeReduction.lean) | Lean 4.33.1，`--trust=0`，仅标准三公理。证明只需处理两个不同素数指数 `p < q`，即可推出登记命题的全部互素指数；小核心 `(2,3)` 仍未证明。 |
+| [局部范数和同根计数](lean/LocalNorm.lean) | Lean 4.33.1，`--trust=0`，仅标准三公理。对共同范数素因子及两两叉积较小的一批点给出计数上界，不涵盖任意稀疏序列或互异素因子。 |
+| [固定移位平方类子定理](papers/FixedShiftSquareClass.md) | 纸面证明，未做 Lean 验证。有一个指数为偶数时，在固定的有限平方类上可得严格改进；不是变动平方类上的统一估计。 |
+| [平方／立方有限检验](computations/pell_sieve.py) | Python 精确整数。对 `abs(x^4 - 2*y^6) ≤ 64` 与 `1 ≤ y < 2^128`，非负 x 的命中为 `(0,1),(1,1),(2,1),(3,2)`。这是固定阈值、有限范围的检验，不给出通用下界。 |
+
+## 先前进展（2026-12-14）
+
+- [小分母、本原对及稀疏反例归约](lean/DirectAux.lean)：本地 Lean 已验证；并未排除大分母本原反例。
+- [固定幂核及具体例子](lean/InputKernel.lean)：本地 Lean 已验证，仅覆盖额外结构成立的情形。
+- [二次根固定平方类](papers/FixedSquareClass.md)：纸面结果，未做 Lean 验证；这里的平方类是最小多项式的齐次范数，不同于最新的固定移位平方类。
+- [显式假设整数 ABC 时的推导](conditional/FromPositiveABC.lean)：条件推导已做本地 Lean 内核检查，保留整数 ABC 作为一个**尚未解除的显式前提**。Belyi 段为有限移植，保留 [Apache 2.0 许可](conditional/Belyi-OpenAI-LICENSE.txt) 与源码署名。它不是可直接送交 LTS 的整题证明。另一份 [固定损失归约](conditional/FixedLossOne.lean) 依赖同目录的 [分母接口](conditional/MO498924_Denominator.lean)，不解决所假设的根基估计。
+- [#290617](https://github.com/lefttosolve2/open-math-agents/pull/290617) 包含 R1 与 H2，不包含 H1 的证明，也不是完整解。
+
+## 复验
+
+独立 Lean 文件使用 Lean `v4.33.1` 与 Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。在该 Mathlib 环境执行 `lake env lean --trust=0 /path/to/PrimeReduction.lean`（其他 `lean/` 文件同理）。`conditional/` 另需使编译后的 LTS 登记模块 `OMAStatements.S_mo_498924` 在 Lean 搜索路径上；检查条件定理的签名，不要把前提当作已证明的定理。Python 检验不需要第三方包：`python3 computations/pell_sieve.py`。
+
+下一步：先攻 `(p,q)=(2,3)` 的本原点，处理可变平方类和可变素因子。这里不把等待外部特批当成证明工作。
