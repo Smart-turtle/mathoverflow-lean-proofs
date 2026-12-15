@@ -1,5 +1,7 @@
 # Two irrationality proofs in Lean 4
 
+[MO‑498924 研究进展 / Research log](MO-498924/README.md)
+
 [中文说明与兼容性记录](README.zh-CN.md) · [复现步骤](P1/README.md)
 
 This repository presents AI-assisted Lean formalizations by [Smart-turtle](https://github.com/Smart-turtle). Both results were checked locally with Lean 4.34.1 using proof terms from the OpenAI mathematics library. The separate Mathlib-only files prove equivalences on Lean 4.33.1. Neither solution has been submitted to Left to Solve.
