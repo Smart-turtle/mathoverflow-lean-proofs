@@ -2,9 +2,13 @@
 
 [MathOverflow 原题](https://mathoverflow.net/questions/498924/diophantine-approximation-with-powers) · [LTS 登记命题](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-498924.lean) · [LTS 归约 PR #290617](https://github.com/lefttosolve2/open-math-agents/pull/290617)
 
-**截至 2026-12-15：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
+**截至 2026-12-16：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
 
-## 最新进展（2026-12-15）
+## 最新进展（2026-12-16）
+
+- [小素数局部筛的 Pell 障碍](papers/PellLocalScreen.md)：构造范数仅为 `(log log B)^4` 量级的本原候选，在全部小素数的任意幂模数下通过平方／立方检验；但它们最终不是真正的整数幂对。纸面证明附 BigInt 复算，不是原题反例，不是 Lean 结论。
+
+## 2026-12-15
 
 | 结果 | 验证与范围 |
 |---|---|
