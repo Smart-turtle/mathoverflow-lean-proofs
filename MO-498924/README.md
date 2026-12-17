@@ -2,9 +2,14 @@
 
 [MathOverflow 原题](https://mathoverflow.net/questions/498924/diophantine-approximation-with-powers) · [LTS 登记命题](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-498924.lean) · [LTS 归约 PR #290617](https://github.com/lefttosolve2/open-math-agents/pull/290617)
 
-**截至 2026-12-16：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
+**截至 2026-12-17：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
 
-## 最新进展（2026-12-16）
+## 最新进展（2026-12-17）
+
+- [二次范数共用素数幂时的间距](lean/QuadPrimePower.lean)：Lean 4.33.1，`-t0`，仅标准三公理。如果两个范数都被良素数幂 `p^k` 整除，且两个有理点模 `p` 属于同一根，则不同分数的距离至少为 `p^k/(BD)`。把此前需要模 `p^k` 同根的输入降为模 `p` 同根；不排除素因子始终互不重叠的逼近。
+- [两类有附加条件的无条件指数改进](papers/PadicAndHighPowers.md)：纸笔证明，未做 Lean 核验。若固定有限素数集合在坐标或齐次范数中承担足够大的乘积，可由 p 进子空间定理获得严格小于 `2n` 的指数；若分子、分母的底数本身是足够高次的幂，Matveev 定理给出另一类改进，允许素因子移动。两条都不覆盖原题的任意本原点。
+
+## 2026-12-16
 
 - [小素数局部筛的 Pell 障碍](papers/PellLocalScreen.md)：构造范数仅为 `(log log B)^4` 量级的本原候选，在全部小素数的任意幂模数下通过平方／立方检验；但它们最终不是真正的整数幂对。纸面证明附 BigInt 复算，不是原题反例，不是 Lean 结论。
 
