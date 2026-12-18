@@ -2,9 +2,15 @@
 
 [MathOverflow 原题](https://mathoverflow.net/questions/498924/diophantine-approximation-with-powers) · [LTS 登记命题](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-498924.lean) · [LTS 归约 PR #290617](https://github.com/lefttosolve2/open-math-agents/pull/290617)
 
-**截至 2026-12-17：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
+**截至 2026-12-18：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
 
-## 最新进展（2026-12-17）
+## 最新进展（2026-12-18）
+
+- [任意精度下的二次范数整除](lean/RamifiedQuad.lean)：Lean 4.33.1，`-t0`，仅标准三公理。共同范数素数幂为 `p^k` 时，普通行列式或共轭行列式可被 `p^max(ceil(k/2),k-r)` 整除（要求 `p^(2r+2)` 不整除判别式且分母是单位）。包括坏素数和 2；不同范数不共享素数幂的情形仍未解决。
+- [平方／立方逼近的算术扰动窗口](papers/ArithmeticPerturbationWindows.md)：纸笔证明，对每个非平方整数 `D ≥ 2` 及两族显式分子，给出对适用分母统一的 `c_D/y²` 下界。较大扰动的筛选条件保留正比例样本，允许分母素因子变化。[纯整数检查](computations/arithmetic_perturbation_check.py)独立于纸笔证明。
+- [任意分子的短区间稀疏性](papers/ShortWindowDeterminant.md)：纸笔证明，误差不超过 `y^(-5-δ)` 时，`[Y,2Y]` 内长度约 `Y^(1/3)` 的短区间最多有五个分母。无需共用素因子，不排除孤立反例，不给一般分子的点态下界。
+
+## 2026-12-17
 
 - [二次范数共用素数幂时的间距](lean/QuadPrimePower.lean)：Lean 4.33.1，`-t0`，仅标准三公理。如果两个范数都被良素数幂 `p^k` 整除，且两个有理点模 `p` 属于同一根，则不同分数的距离至少为 `p^k/(BD)`。把此前需要模 `p^k` 同根的输入降为模 `p` 同根；不排除素因子始终互不重叠的逼近。
 - [两类有附加条件的无条件指数改进](papers/PadicAndHighPowers.md)：纸笔证明，未做 Lean 核验。若固定有限素数集合在坐标或齐次范数中承担足够大的乘积，可由 p 进子空间定理获得严格小于 `2n` 的指数；若分子、分母的底数本身是足够高次的幂，Matveev 定理给出另一类改进，允许素因子移动。两条都不覆盖原题的任意本原点。
