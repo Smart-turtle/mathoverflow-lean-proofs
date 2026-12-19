@@ -2,9 +2,15 @@
 
 [MathOverflow 原题](https://mathoverflow.net/questions/498924/diophantine-approximation-with-powers) · [LTS 登记命题](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-498924.lean) · [LTS 归约 PR #290617](https://github.com/lefttosolve2/open-math-agents/pull/290617)
 
-**截至 2026-12-18：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
+**截至 2026-12-19：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
 
-## 最新进展（2026-12-18）
+## 最新进展（2026-12-19）
+
+- [整数斜率扰动下的统一误差下界](papers/IntegerSlopePerturbation.md)：纸笔证明。当分子为 `x=D(u³+3ku²)`、`|k|≤c_D u^(1/5)` 时，本原对的误差至少为 `√D/(8y²)`；不要求本原也有 `≳_D y^(-5/2)`。特定二进条件亦可去掉本原限制而保留指数 2。无需舍弃近共振的参数；[整数复算](computations/integer_slope_perturbation_check.py)覆盖 1,548 组样本和 192 组奇偶剩余类。
+- [分离取点的短区间计数](papers/SeparatedWindowDeterminant.md)：纸笔证明。`(m,n)=(2,3)` 时，对 `0<δ<1/7`，误差 ≤ `y^(-6+δ)` 的分母在 `[Y,2Y]` 内至多 `O(Y^(9/14+δ/6))` 个，严格改善同精度下六列行列式的 `O(Y^(2/3))` 计数；不排除无限稀疏例外。
+- [短区间三点共线引理](lean/ArchWindow.lean)：Lean 4.33.1 `-t0`，仅标准三公理。若曲率与误差的上界满足文件中的显式阈值，曲线旁三个整数格点的行列式为零；含平方／立方曲线的特例。尚未形式化分离节点的计数结论，也未排除可能的共线情况。
+
+## 2026-12-18
 
 - [任意精度下的二次范数整除](lean/RamifiedQuad.lean)：Lean 4.33.1，`-t0`，仅标准三公理。共同范数素数幂为 `p^k` 时，普通行列式或共轭行列式可被 `p^max(ceil(k/2),k-r)` 整除（要求 `p^(2r+2)` 不整除判别式且分母是单位）。包括坏素数和 2；不同范数不共享素数幂的情形仍未解决。
 - [平方／立方逼近的算术扰动窗口](papers/ArithmeticPerturbationWindows.md)：纸笔证明，对每个非平方整数 `D ≥ 2` 及两族显式分子，给出对适用分母统一的 `c_D/y²` 下界。较大扰动的筛选条件保留正比例样本，允许分母素因子变化。[纯整数检查](computations/arithmetic_perturbation_check.py)独立于纸笔证明。
