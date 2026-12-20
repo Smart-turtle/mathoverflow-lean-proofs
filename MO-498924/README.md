@@ -2,9 +2,13 @@
 
 [MathOverflow 原题](https://mathoverflow.net/questions/498924/diophantine-approximation-with-powers) · [LTS 登记命题](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-498924.lean) · [LTS 归约 PR #290617](https://github.com/lefttosolve2/open-math-agents/pull/290617)
 
-**截至 2026-12-19：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
+**截至 2026-12-20：整题尚无符合当前 LTS 规则的完整证明。** 这个目录记录 Smart-turtle 的 AI 辅助研究进展，不是 LTS 提交通道。下列「Lean 已验证」指固定版本的本地内核检查，不表示官网合并、认证或数学优先权。
 
-## 最新进展（2026-12-19）
+## 最新进展（2026-12-20）
+
+- [短区间占用数逐级放大](papers/BootstrappedWindowDeterminant.md)：纸笔证明，未做 Lean 核验。平方／立方逼近误差 ≤ `y^(-τ)` 时，只要 `τ≥11/2`，`[Y,2Y]` 内的分母数为 `O(Y^(3/5))`；若 `τ=6−δ`、`0≤δ<1/11`，进一步得到 `O(Y^(13/22+δ/10))`。用已证的小窗口占用上界替代昨日按全部整数计数的损失；仍不能排除孤立极近逼近，也没有向 LTS 投稿。
+
+## 2026-12-19
 
 - [整数斜率扰动下的统一误差下界](papers/IntegerSlopePerturbation.md)：纸笔证明。当分子为 `x=D(u³+3ku²)`、`|k|≤c_D u^(1/5)` 时，本原对的误差至少为 `√D/(8y²)`；不要求本原也有 `≳_D y^(-5/2)`。特定二进条件亦可去掉本原限制而保留指数 2。无需舍弃近共振的参数；[整数复算](computations/integer_slope_perturbation_check.py)覆盖 1,548 组样本和 192 组奇偶剩余类。
 - [分离取点的短区间计数](papers/SeparatedWindowDeterminant.md)：纸笔证明。`(m,n)=(2,3)` 时，对 `0<δ<1/7`，误差 ≤ `y^(-6+δ)` 的分母在 `[Y,2Y]` 内至多 `O(Y^(9/14+δ/6))` 个，严格改善同精度下六列行列式的 `O(Y^(2/3))` 计数；不排除无限稀疏例外。
